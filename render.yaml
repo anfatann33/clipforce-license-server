@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: clipforce-license-server
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    disk:
+      name: clipforce-license-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: 8787
+      - key: DATA_DIR
+        value: /data
+      - key: DB_PATH
+        value: /data/licenses.sqlite
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OFFLINE_GRACE_HOURS
+        value: 24

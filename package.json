@@ -1,0 +1,14 @@
+{
+  "name": "clipforce-license-server",
+  "version": "1.0.0",
+  "description": "Centralized license activation, verification, and management server for ClipForce",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node test/workflow.test.js",
+    "print-public-key": "node -e \"const { ensureSigningKeys } = require('./src/crypto'); console.log(ensureSigningKeys().publicKeySpkiBase64);\""
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
